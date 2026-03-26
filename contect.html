@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — AlphaLMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1a73e8;
+      --blue-dark:  #1558b0;
+      --blue-light: #e8f0fe;
+      --teal:       #0d9488;
+      --teal-light: #ccfbf1;
+      --text:       #1e293b;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --bg:         #f8fafc;
+      --white:      #ffffff;
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+      --card-shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV (matching AlphaLMS style) ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px; height: 34px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      color: white; font-weight: 800; font-size: 0.9rem;
+    }
+
+    .nav-links { display: flex; gap: 0.25rem; }
+    .nav-links a {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--bg); color: var(--text); }
+    .nav-links a.active { color: var(--blue); border-bottom: 2px solid var(--blue); border-radius: 0; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-size: 1rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-icon:hover { background: var(--blue-light); }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--blue);
+      display: grid; place-items: center;
+      color: white; font-weight: 700; font-size: 0.8rem;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, #1a73e8 0%, #0d9488 100%);
+      padding: 4rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; color: rgba(255,255,255,0.7);
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .breadcrumb span { color: white; font-weight: 500; }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* ── FORM CARD ── */
+    .form-card { padding: 2.2rem; }
+
+    .form-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .field label .req { color: var(--blue); margin-left: 2px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: #b0bac4; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+    }
+
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    /* Select arrow */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 0.9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    /* Topic pills */
+    .topic-pills {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 0.2rem;
+    }
+    .pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+      font-family: inherit;
+    }
+    .pill:hover, .pill.active {
+      background: var(--blue-light);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Char counter */
+    .char-row {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-top: 0.25rem;
+    }
+    .err-msg { font-size: 0.72rem; color: #ef4444; opacity: 0; transition: opacity 0.25s; }
+    .field.error .err-msg { opacity: 1; }
+    .field.error input, .field.error select, .field.error textarea {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+    }
+    .char-count { font-size: 0.7rem; color: var(--muted); }
+
+    /* Divider */
+    .divider {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin: 1.8rem 0 1.5rem;
+      color: var(--muted); font-size: 0.78rem; font-weight: 500;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Submit row */
+    .submit-row {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 4px 12px rgba(26,115,232,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary.loading { opacity: 0.75; pointer-events: none; }
+
+    .privacy-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .info-card { padding: 1.6rem; }
+    .info-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .info-card h3 .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--blue); flex-shrink: 0;
+    }
+
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .info-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.83rem; line-height: 1.5;
+    }
+    .info-list li .ico {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--blue-light);
+      display: grid; place-items: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .info-list li .ico.teal { background: var(--teal-light); }
+    .info-list li strong { display: block; font-weight: 600; margin-bottom: 0.1rem; }
+    .info-list li span { color: var(--muted); }
+
+    /* Response time badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600;
+    }
+    .badge.green {
+      background: #dcfce7; color: #15803d;
+    }
+    .badge .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* FAQ mini */
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-size: 0.82rem; font-weight: 600;
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.5rem;
+    }
+    .faq-q .arrow { font-size: 0.7rem; color: var(--muted); transition: transform 0.25s; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-a {
+      font-size: 0.78rem; color: var(--muted); line-height: 1.6;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s;
+    }
+    .faq-item.open .faq-a { max-height: 120px; padding-top: 0.5rem; }
+
+    /* ── SUCCESS STATE ── */
+    .success-overlay {
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 3rem 2rem;
+      gap: 1rem;
+    }
+    .success-overlay.show { display: flex; }
+    .checkmark {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #dcfce7;
+      display: grid; place-items: center;
+      font-size: 2rem;
+      animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    .success-overlay h3 { font-size: 1.3rem; font-weight: 700; }
+    .success-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 32ch; line-height: 1.6; }
+    .btn-outline {
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      background: transparent;
+      padding: 0.6rem 1.6rem;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: 1; }
+      .sidebar { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+      .submit-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    .animate { opacity: 0; transform: translateY(18px); animation: up 0.55s forwards; }
+    @keyframes up { to { opacity: 1; transform: translateY(0); } }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-left">
+    <a href="#" class="logo">
+      <div class="logo-icon">A</div>
+      AlphaLMS
+    </a>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Dashboard</a>
+      <a href="#">My courses</a>
+      <a href="#">Certificates</a>
+      <a href="#" class="active">Contact</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icon">🔔</div>
+    <div class="nav-icon">💬</div>
+    <div class="avatar">AU</div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="breadcrumb animate">Home › <span>Contact Us</span></div>
+  <h1 class="animate delay-1">Get in Touch with AlphaLMS</h1>
+  <p class="animate delay-2">Have a question about a course, certificate, or your learning journey? Our team is here to help you succeed.</p>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+  <div class="layout">
+
+    <!-- FORM -->
+    <div class="card form-card animate delay-2" id="formCard">
+      <h2>Send us a Message</h2>
+      <p class="subtitle">Fill in the details below and we'll respond within 24 hours.</p>
+
+      <div id="formWrap">
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+
+            <div class="field" id="f-firstname">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" id="firstname" placeholder="e.g. Kuldeep"/>
+              <span class="err-msg">Required</span>
+            </div>
+
+            <div class="field" id="f-lastname">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="lastname" placeholder="e.g. Sharma"/>
+              <span class="err-msg">Required</span>
+            </div>
+
+            <div class="field" id="f-email">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="you@example.com"/>
+              <span class="err-msg">Enter a valid email</span>
+            </div>
+
+            <div class="field" id="f-phone">
+              <label>Phone (optional)</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+            </div>
+
+            <div class="field full" id="f-topic">
+              <label>Topic <span class="req">*</span></label>
+              <div class="topic-pills">
+                <button type="button" class="pill active" data-val="course">Course Enquiry</button>
+                <button type="button" class="pill" data-val="cert">Certificate Help</button>
+                <button type="button" class="pill" data-val="tech">Technical Issue</button>
+                <button type="button" class="pill" data-val="billing">Billing</button>
+                <button type="button" class="pill" data-val="other">Other</button>
+              </div>
+              <input type="hidden" id="topicVal" value="course"/>
+              <span class="err-msg">Please select a topic</span>
+            </div>
+
+            <div class="field full" id="f-course">
+              <label>Related Course (optional)</label>
+              <div class="select-wrap">
+                <select id="course">
+                  <option value="">— Select a course —</option>
+                  <option>Web Development</option>
+                  <option>Data & Analytics</option>
+                  <option>UI / UX Design</option>
+                  <option>Digital Marketing</option>
+                  <option>Cloud Computing</option>
+                  <option>AI & Machine Learning</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field full" id="f-message">
+              <label>Message <span class="req">*</span></label>
+              <textarea id="message" placeholder="Describe your question or issue in detail…" maxlength="600"></textarea>
+              <div class="char-row">
+                <span class="err-msg">Please write at least 10 characters</span>
+                <span class="char-count"><span id="charNum">0</span>/600</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="divider">Or reach us directly</div>
+
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="mailto:support@alphalms.com" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;color:var(--blue);text-decoration:none;padding:0.5rem 1rem;border:1.5px solid var(--blue-light);border-radius:8px;background:var(--blue-light);transition:background 0.2s;" onmouseover="this.style.background='#d2e3fc'" onmouseout="this.style.background='var(--blue-light)'">✉ support@alphalms.com</a>
+            <a href="#" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;color:var(--teal);text-decoration:none;padding:0.5rem 1rem;border:1.5px solid var(--teal-light);border-radius:8px;background:var(--teal-light);">💬 Live Chat</a>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span id="btnText">Send Message</span>
+              <span>→</span>
+            </button>
+            <p class="privacy-note">🔒 Your information is private and secure.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success -->
+      <div class="success-overlay" id="successOverlay">
+        <div class="checkmark">✓</div>
+        <h3>Message Sent!</h3>
+        <p>Thanks for reaching out. Our team will get back to you within 24 hours.</p>
+        <button class="btn-outline" onclick="resetForm()">Send Another Message</button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Contact info -->
+      <div class="card info-card animate delay-3">
+        <h3><span class="dot"></span> Contact Information</h3>
+        <ul class="info-list">
+          <li>
+            <div class="ico">✉</div>
+            <div><strong>Email Support</strong><span>support@alphalms.com</span></div>
+          </li>
+          <li>
+            <div class="ico teal">🕐</div>
+            <div>
+              <strong>Support Hours</strong>
+              <span>Mon–Fri, 9:00 AM – 6:00 PM IST</span>
+              <div style="margin-top:0.4rem"><span class="badge green"><span class="pulse"></span> Online Now</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="ico">📍</div>
+            <div><strong>Location</strong><span>Gandhinagar, Gujarat, India</span></div>
+          </li>
+          <li>
+            <div class="ico teal">⚡</div>
+            <div><strong>Avg. Response Time</strong><span>Under 4 hours on business days</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card info-card animate delay-4">
+        <h3><span class="dot"></span> Quick FAQs</h3>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <div class="faq-q">How do I get my certificate? <span class="arrow">▾</span></div>
+            <div class="faq-a">Certificates are automatically issued after completing all course modules and passing the final assessment. You can download them from the Certificates tab.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Can I retake a course quiz? <span class="arrow">▾</span></div>
+            <div class="faq-a">Yes! You can retake quizzes up to 3 times per attempt. Your highest score is recorded for the final grade.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How do I reset my password? <span class="arrow">▾</span></div>
+            <div class="faq-a">Click "Forgot password" on the login page. A reset link will be sent to your registered email within a few minutes.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Are courses self-paced? <span class="arrow">▾</span></div>
+            <div class="faq-a">Yes, all AlphaLMS courses are fully self-paced. You can start, pause, and resume anytime that fits your schedule.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Topic pills
+  document.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      document.getElementById('topicVal').value = p.dataset.val;
+    });
+  });
+
+  // Char counter
+  const msgEl = document.getElementById('message');
+  msgEl.addEventListener('input', () => {
+    document.getElementById('charNum').textContent = msgEl.value.length;
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Validation
+  const showErr = id => document.getElementById(id).classList.add('error');
+  const hideErr = id => document.getElementById(id).classList.remove('error');
+
+  ['firstname','lastname','email','message'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => hideErr('f-' + id));
+  });
+
+  function validate() {
+    let ok = true;
+    const fn   = document.getElementById('firstname').value.trim();
+    const ln   = document.getElementById('lastname').value.trim();
+    const em   = document.getElementById('email').value.trim();
+    const msg  = document.getElementById('message').value.trim();
+    const re   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    fn  ? hideErr('f-firstname') : (showErr('f-firstname'), ok = false);
+    ln  ? hideErr('f-lastname')  : (showErr('f-lastname'),  ok = false);
+    re.test(em) ? hideErr('f-email') : (showErr('f-email'), ok = false);
+    msg.length >= 10 ? hideErr('f-message') : (showErr('f-message'), ok = false);
+    return ok;
+  }
+
+  // Submit
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validate()) return;
+    const btn = document.getElementById('submitBtn');
+    document.getElementById('btnText').textContent = 'Sending…';
+    btn.classList.add('loading');
+    setTimeout(() => {
+      document.getElementById('formWrap').style.display = 'none';
+      document.getElementById('successOverlay').classList.add('show');
+    }, 1200);
+  });
+
+  function resetForm() {
+    document.getElementById('contactForm').reset();
+    document.getElementById('charNum').textContent = '0';
+    document.getElementById('topicVal').value = 'course';
+    document.querySelectorAll('.pill').forEach((p,i) => p.classList.toggle('active', i === 0));
+    document.getElementById('btnText').textContent = 'Send Message';
+    document.getElementById('submitBtn').classList.remove('loading');
+    document.getElementById('formWrap').style.display = '';
+    document.getElementById('successOverlay').classList.remove('show');
+  }
+</script>
+</body>
+</html>
